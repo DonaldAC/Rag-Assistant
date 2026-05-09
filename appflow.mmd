@@ -1,0 +1,36 @@
+flowchart TD
+    USER["User"]
+
+    subgraph UI["Streamlit UI"]
+        UPLOAD["Upload Document"]
+        CHAT["Chat"]
+        DOCS["Manage Documents"]
+    end
+
+    subgraph CORE["Core"]
+        DP["Document Processor\nchunk + metadata"]
+        VS["Vector Store\nFAISS index"]
+        CHAINS["RAG Chain\nretrieve + answer"]
+        MEMORY["Memory\nchat history"]
+    end
+
+    LLM["Anthropic Claude\nLLM"]
+    EMBED["Sentence Transformers\nEmbeddings (local)"]
+    DATA[("data/\nfaiss_index + metadata")]
+
+    USER --> UPLOAD
+    USER --> CHAT
+    USER --> DOCS
+
+    UPLOAD -->|"file"| DP
+    DP -->|"chunks"| VS
+    VS -->|"embed"| EMBED
+    VS -->|"persist"| DATA
+
+    CHAT -->|"question"| CHAINS
+    CHAINS -->|"retrieve"| VS
+    CHAINS -->|"generate"| LLM
+    CHAINS -->|"history"| MEMORY
+    CHAINS -->|"answer"| CHAT
+
+    DOCS -->|"delete"| VS
