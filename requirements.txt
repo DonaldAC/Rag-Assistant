@@ -1,0 +1,29 @@
+# LangChain core
+langchain==0.2.16
+langchain-community==0.2.16
+langchain-anthropic==0.1.23
+langchain-huggingface==0.0.3
+#langchain-classic # update from langchain:: need to read the docs to understand the changes and how to use it
+
+
+# LLM
+anthropic==0.84.0
+
+# Embeddings
+sentence-transformers==5.2.3
+
+# Vector store
+faiss-cpu==1.13.2
+
+# Document loaders
+pypdf==6.7.4
+docx2txt==0.9
+
+# UI
+streamlit==1.54.0
+plotly==6.5.2
+pandas==2.3.3
+
+# Config
+python-dotenv==1.2.1
+pydantic-settings==2.13.1
