@@ -44,3 +44,6 @@ flow.txt
 QA.txt
 rag_assistant.docx
 mermaid.mmd
+
+# claude
+.claude/*
